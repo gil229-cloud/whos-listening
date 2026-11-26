@@ -421,3 +421,46 @@ body > footer .fine { font-size: .9rem; opacity: .8; margin-top: 2rem; }
   .quote-grid .quote-photo.small-photo { margin-top: 1.5rem; }
 }
 .quote-grid { align-items: center; }
+
+/* ---------- Sticker animations (always moving, no hover needed) ---------- */
+.s1 { --r: 8deg; }  .s2 { --r: -10deg; } .s3 { --r: -14deg; }
+.s4 { --r: -12deg; } .s5 { --r: 6deg; }  .s6 { --r: 10deg; }
+
+.sticker { transform: rotate(var(--r)); transform-origin: center; }
+.s1 { animation: pop .6s .1s both cubic-bezier(.3,1.6,.5,1), float 4s 0.7s ease-in-out infinite; }
+.s2 { animation: pop .6s .25s both cubic-bezier(.3,1.6,.5,1), sway 3.2s 0.9s ease-in-out infinite; }
+.s3 { animation: pop .6s .4s both cubic-bezier(.3,1.6,.5,1), scribble 2.4s 1s ease-in-out infinite; }
+.s4 { animation: pop .6s .15s both cubic-bezier(.3,1.6,.5,1), sunny 6s 0.8s ease-in-out infinite; }
+.s5 { animation: pop .6s .35s both cubic-bezier(.3,1.6,.5,1), wave 3.6s 1s ease-in-out infinite; }
+.s6 { animation: pop .6s .5s both cubic-bezier(.3,1.6,.5,1), twinkle 2s 1.1s ease-in-out infinite; }
+
+/* stickers pop onto the page when it loads */
+@keyframes pop { from { transform: rotate(var(--r)) scale(0); opacity: 0; } to { transform: rotate(var(--r)) scale(1); opacity: 1; } }
+/* heart bubble floats up and down */
+@keyframes float { 0%,100% { transform: rotate(var(--r)) translateY(0); } 50% { transform: rotate(var(--r)) translateY(-12px); } }
+/* sleepy phone rocks side to side */
+@keyframes sway { 0%,100% { transform: rotate(calc(var(--r) - 5deg)); } 50% { transform: rotate(calc(var(--r) + 5deg)); } }
+/* pencil scribbles back and forth */
+@keyframes scribble {
+  0%,100% { transform: rotate(var(--r)) translate(0,0); }
+  25% { transform: rotate(calc(var(--r) + 4deg)) translate(6px,-3px); }
+  50% { transform: rotate(var(--r)) translate(-4px,2px); }
+  75% { transform: rotate(calc(var(--r) - 3deg)) translate(5px,1px); }
+}
+/* sun slowly turns and breathes */
+@keyframes sunny { 0%,100% { transform: rotate(calc(var(--r) - 10deg)) scale(1); } 50% { transform: rotate(calc(var(--r) + 10deg)) scale(1.06); } }
+/* "hi!" bubble does a little hop every few seconds */
+@keyframes wave {
+  0%,60%,100% { transform: rotate(var(--r)) translateY(0); }
+  70% { transform: rotate(calc(var(--r) - 6deg)) translateY(-10px); }
+  80% { transform: rotate(calc(var(--r) + 6deg)) translateY(-4px); }
+  90% { transform: rotate(var(--r)) translateY(0); }
+}
+/* sparkle twinkles */
+@keyframes twinkle { 0%,100% { transform: rotate(var(--r)) scale(1); opacity: 1; } 50% { transform: rotate(calc(var(--r) + 45deg)) scale(.7); opacity: .6; } }
+
+.sticker:hover { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sticker { animation: none !important; transform: rotate(var(--r)); }
+}
