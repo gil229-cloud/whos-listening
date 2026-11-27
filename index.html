@@ -74,7 +74,7 @@
           <div class="video">
             <iframe src="https://www.youtube-nocookie.com/embed/uIwI8U3_B6k" title="CBS Mornings: AI chatbots raise new concerns for teens' mental health" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
           </div>
-          <p class="small">CBS Mornings on why chatbots worry mental health experts. Video not playing? <a href="https://goodmorningamerica.com/video/126738454" target="_blank" rel="noopener">Watch ABC News's report on teens and AI companions</a>.</p>
+          <p class="small">CBS Mornings on why chatbots worry mental health experts. Video not playing? <a href="https://www.youtube.com/watch?v=uIwI8U3_B6k" target="_blank" rel="noopener">Watch it on YouTube</a>.</p>
       </div>
     </div>
   </section>
@@ -112,7 +112,7 @@
             <div class="bar-label"><span>Didn't</span><span>29.2%</span></div>
             <div class="bar"><span class="b2" data-w="29.2"></span></div>
           </div>
-          <span class="cite">Bonnesen et al., 2026. A link, not proof AI causes it.</span>
+          <span class="cite">Bonnesen et al., 2026</span>
         </div>
       </div>
     </div>
@@ -230,24 +230,37 @@
 (() => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* Hero conversation: plays once, the page's one orchestrated moment */
+  /* Hero conversation: plays each time the phone comes into view */
   const bubbles = [...document.querySelectorAll('#chat .bubble')];
   const typing = document.querySelector('#chat .typing');
   const reveal = document.getElementById('reveal');
-  if (reduce) {
-    bubbles.forEach(b => b.classList.add('show')); reveal.classList.add('show');
-  } else {
+  let chatTimers = [];
+  const resetChat = () => {
+    chatTimers.forEach(clearTimeout); chatTimers = [];
+    bubbles.forEach(b => b.classList.remove('show'));
+    typing.classList.remove('on'); reveal.classList.remove('show');
+  };
+  const playChat = () => {
+    resetChat();
     let t = 500;
     bubbles.forEach(b => {
       const isBot = b.classList.contains('bot');
       if (isBot) {
-        setTimeout(() => { typing.classList.add('on'); b.before(typing); }, t);
+        chatTimers.push(setTimeout(() => { typing.classList.add('on'); b.before(typing); }, t));
         t += 1100;
       }
-      setTimeout(() => { typing.classList.remove('on'); b.classList.add('show'); }, t);
+      chatTimers.push(setTimeout(() => { typing.classList.remove('on'); b.classList.add('show'); }, t));
       t += isBot ? 1000 : 900;
     });
-    setTimeout(() => reveal.classList.add('show'), t + 300);
+    chatTimers.push(setTimeout(() => reveal.classList.add('show'), t + 300));
+  };
+  if (reduce) {
+    bubbles.forEach(b => b.classList.add('show')); reveal.classList.add('show');
+  } else {
+    const chatWatch = new IntersectionObserver(([en]) => {
+      if (en.isIntersecting) playChat(); else resetChat();
+    }, { threshold: 0.4 });
+    chatWatch.observe(document.querySelector('.phone'));
   }
 
   /* 100-dot grid */
@@ -304,5 +317,6 @@
   });
 })();
 </script>
+<script src="ui.js"></script>
 </body>
 </html>
