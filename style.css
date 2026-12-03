@@ -499,6 +499,9 @@ body > footer .fine { font-size: .9rem; opacity: .8; margin-top: 2rem; }
 .timeline.in li:nth-child(1) { transition-delay: .3s; }
 .timeline.in li:nth-child(2) { transition-delay: .7s; }
 .timeline.in li:nth-child(3) { transition-delay: 1.1s; }
+.timeline.in li:nth-child(4) { transition-delay: 1.5s; }
+.timeline.in li:nth-child(5) { transition-delay: 1.9s; }
+.timeline.in li:nth-child(6) { transition-delay: 2.3s; }
 .timeline li::before { transform: scale(0); transition: transform .4s cubic-bezier(.3,1.6,.5,1); transition-delay: inherit; }
 .timeline.in li::before { transform: scale(1); }
 
@@ -592,3 +595,102 @@ body > footer .fine { font-size: .9rem; opacity: .8; margin-top: 2rem; }
 .src-stickers .L2 { width: 44px; } .src-stickers .L3 { width: 120px; left: -160px; }
 .src-stickers .L4 { width: 100px; } .src-stickers .R1 { width: 110px; } .src-stickers .R4 { width: 70px; left: calc(var(--gutter) + 78ch + 150px); }
 @media (prefers-reduced-motion: reduce) { .n1, .n2, .n3, .n4, .n5 { animation: none !important; transform: rotate(var(--r)); } }
+/* ================= The other side (counterargument) ================= */
+.counter { background: var(--panel); }
+.counter-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+.counter .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .8rem; font-weight: 700; color: var(--bot-ink); margin: 0 0 .6rem; }
+.counter-claim {
+  background: var(--bot); color: var(--bot-ink);
+  border-radius: 26px 26px 26px 6px; padding: clamp(1.4rem, 3vw, 2rem);
+}
+.counter-claim h2 { color: var(--bot-ink); margin-top: 0; }
+.counter-claim p { color: var(--bot-ink); }
+.counter-claim .cite { color: var(--bot-ink); opacity: .8; }
+.counter-reply h3 { margin-top: 0; font-size: 1.4rem; }
+.counter-reply ul { list-style: none; margin: 0; padding: 0; }
+.counter-reply li { border-left: 3px solid var(--human); padding: .1rem 0 .1rem 1.1rem; margin-bottom: 1.3rem; font-size: 1rem; }
+.counter-reply li b { display: block; color: var(--human-dark); margin-bottom: .2rem; }
+.counter-reply .cite { white-space: normal; }
+@media (max-width: 820px) { .counter-grid { grid-template-columns: 1fr; } }
+
+/* ================= The other side v2: a conversation ================= */
+/* The claim is a big blue "chatbot-side" speech bubble; the replies are three
+   white cards underneath, answering it. */
+.counter-grid { grid-template-columns: 1fr; gap: 0; max-width: 1040px; }
+.counter .eyebrow { text-transform: none; letter-spacing: 0; font-size: .95rem; color: var(--bot-ink); opacity: .85; }
+
+.counter-claim {
+  position: relative; max-width: 820px;
+  border: 3px solid var(--bot-ink); border-radius: 32px 32px 32px 8px;
+  padding: clamp(1.6rem, 4vw, 2.6rem) clamp(1.6rem, 4vw, 3rem);
+  margin-bottom: 3.5rem;
+}
+/* speech-bubble tail */
+.counter-claim::after {
+  content: ""; position: absolute; left: 34px; bottom: -26px; width: 34px; height: 30px;
+  background: var(--bot); border-left: 3px solid var(--bot-ink); border-bottom: 3px solid var(--bot-ink);
+  transform: skewY(-35deg); border-bottom-left-radius: 6px;
+}
+.counter-claim h2 { font-size: clamp(2.2rem, 4.6vw, 3.6rem); margin-bottom: 1.1rem; }
+.counter-claim p { font-size: 1.12rem; max-width: 60ch; margin-bottom: 0; }
+
+.counter-reply h3 { font-size: clamp(1.6rem, 3vw, 2.1rem); margin-bottom: 1.4rem; }
+.counter-reply ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; }
+.counter-reply li {
+  margin: 0; border: 2px solid var(--ink); border-left: 2px solid var(--ink);
+  background: #fff; border-radius: 22px 22px 22px 6px;
+  padding: 1.4rem 1.4rem 1.3rem; font-size: 1rem; line-height: 1.6;
+}
+.counter-reply li b {
+  font-family: var(--serif); font-weight: 400; font-size: 1.3rem; line-height: 1.25;
+  color: var(--human-dark); margin-bottom: .6rem;
+}
+@media (max-width: 880px) { .counter-reply ul { grid-template-columns: 1fr; } }
+.counter-claim::after {
+  left: 46px; bottom: -17px; width: 30px; height: 30px; transform: rotate(-45deg);
+  border-left: 3px solid var(--bot-ink); border-bottom: 3px solid var(--bot-ink); border-radius: 0 0 0 6px;
+}
+/* bubble: more breathing room, smaller headline and text */
+.counter-claim { max-width: 900px; padding: clamp(2rem, 4.5vw, 3rem) clamp(2rem, 5vw, 3.5rem); }
+.counter-claim h2 { font-size: clamp(1.8rem, 3.3vw, 2.6rem); margin-bottom: 1rem; }
+.counter-claim p { font-size: 1.02rem; line-height: 1.65; }
+.counter-claim p { max-width: none; }
+
+/* Bubble v3: iMessage-style shape with a curved tail, no outline
+   (matches the chat bubbles in the home page phone) */
+.counter-claim { border: 0; border-radius: 34px; margin-left: 18px; }
+.counter-claim::before, .counter-claim::after {
+  content: ""; position: absolute; bottom: 0; transform: none; border: 0;
+}
+.counter-claim::before {           /* the curved tail */
+  left: -16px; width: 44px; height: 44px;
+  background: var(--bot); border-bottom-right-radius: 34px;
+}
+.counter-claim::after {            /* cut-out that shapes the curve */
+  left: -26px; width: 26px; height: 46px;
+  background: var(--panel); border-bottom-right-radius: 24px;
+}
+.counter-claim > * { position: relative; z-index: 1; }
+.counter-claim { border-radius: 34px 34px 34px 10px; }
+.counter-claim::before { left: -22px; width: 64px; height: 56px; border-bottom-right-radius: 52px 40px; }
+.counter-claim::after  { left: -34px; width: 34px; height: 58px; border-bottom-right-radius: 30px; }
+/* smooth tail: square off the bubble's bottom-left so the tail flows straight into it */
+.counter-claim { border-bottom-left-radius: 0; }
+.counter-claim::before { left: -22px; width: 60px; height: 50px; border-bottom-right-radius: 0; border-top-right-radius: 0; }
+.counter-claim::after  { left: -34px; width: 34px; height: 52px; border-bottom-right-radius: 34px 30px; }
+
+/* Counterargument section: its own color so it stands apart from the next section */
+.counter { --counter-bg: #EFD5D7; background: var(--counter-bg); }
+.counter-claim::after { background: var(--counter-bg); }   /* keeps the bubble tail cut-out matching */
+.counter-reply li { border-width: 1.5px; border-color: rgba(42,26,46,.55); }
+
+/* Counterargument v4: pale blue section, dark navy bubble (one color family, so it looks calm
+   and clearly separate from the cream sections around it) */
+.counter { --counter-bg: #DDE8FA; background: var(--counter-bg); }
+.counter-claim { background: var(--bot-ink); color: #fff; }
+.counter-claim::before { background: var(--bot-ink); }
+.counter-claim::after { background: var(--counter-bg); }
+.counter-claim h2, .counter-claim p { color: #fff; }
+.counter .counter-claim .eyebrow { color: var(--bot); opacity: 1; }
+.counter-claim .cite { color: #C9DAF5; opacity: 1; }
+.counter-claim b { color: var(--sun); }
