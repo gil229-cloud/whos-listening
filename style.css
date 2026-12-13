@@ -694,3 +694,16 @@ body > footer .fine { font-size: .9rem; opacity: .8; margin-top: 2rem; }
 .counter .counter-claim .eyebrow { color: var(--bot); opacity: 1; }
 .counter-claim .cite { color: #C9DAF5; opacity: 1; }
 .counter-claim b { color: var(--sun); }
+/* ================= Speak up: advocating for mental health support ================= */
+.advocate { background: var(--panel); }
+.advocate h2 { max-width: 20ch; }
+.advocate .lede { max-width: 46ch; }
+.advocate-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2.5rem; }
+.adv {
+  background: #fff; border: 1.5px solid var(--line); border-left: 6px solid var(--human);
+  border-radius: 18px; padding: 1.6rem 1.5rem; display: flex; flex-direction: column;
+}
+.adv p { font-size: 1rem; flex: 1; }
+.adv a { color: var(--human-dark); font-weight: 600; text-underline-offset: 3px; margin-top: 1rem; }
+.adv a:hover { color: var(--human); }
+@media (max-width: 880px) { .advocate-list { grid-template-columns: 1fr; } }
